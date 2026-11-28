@@ -33,8 +33,6 @@ import DataReality, {
   PersonalDataCity,
   PoliticalDataCityExample,
 } from "./pages/DataReality";
-import LogicGames from "./pages/LogicGames";
-import AdvancedLogicGame from "./pages/AdvancedLogicGame";
 import SchoolProgram from "./pages/SchoolProgram";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { httpBatchLink } from "@trpc/client";
@@ -80,8 +78,6 @@ function Router() {
                       : location === "/analysis/data-city-3d" ? "Data City 3D"
                         : location === "/analysis/data-reality/parties" ? (language === "it" ? "Gruppi parlamentari · esempio Data City 3D" : "Parliamentary groups · Data City 3D example")
                           : location === "/analysis/data-reality" ? (language === "it" ? "Violenza domestica · esempio Data City 3D" : "Domestic violence · Data City 3D example")
-                      : location === "/pausa-mentale" ? (language === "it" ? "Pausa mentale" : "Mind break")
-                        : location === "/sfida-logica-avanzata" ? (language === "it" ? "Enigma: sfida avanzata" : "Enigma: advanced challenge")
                 : currentShellCopy.notFoundTitle;
   const fallbackSeo = {
     title: `${routeTitle} | Tatik.space`,
@@ -116,9 +112,6 @@ function Router() {
       <Route path={"/analysis/data-city-3d"} component={PersonalDataCity} />
       <Route path={"/analysis/data-reality/parties"} component={PoliticalDataCityExample} />
       <Route path={"/analysis/data-reality"} component={DataReality} />
-      <Route path={"/pausa-mentale"} component={LogicGames} />
-      <Route path={"/giochi-logica"} component={LogicGames} />
-      <Route path={"/sfida-logica-avanzata"} component={AdvancedLogicGame} />
       <Route path={"/files"} component={Files} />
       <Route path={"/templates"} component={Templates} />
       <Route path={"/collaboration"} component={Collaboration} />
