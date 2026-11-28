@@ -383,19 +383,19 @@ function DataRealityPage({personalScreen,politicalExample=false}:{personalScreen
   const meshMapRef = useRef(new Map<string,THREE.Group>());
   const rendererRef = useRef<THREE.WebGLRenderer|null>(null);
   const sceneRef = useRef<THREE.Scene|null>(null);
-  const [rawData,setRawData] = useState<DataRecord[]>(politicalDemo ? POLITICAL_TEST_DATA : OFFICIAL_DATA);
+  const [rawData,setRawData] = useState<DataRecord[]>(personalScreen ? [] : politicalDemo ? POLITICAL_TEST_DATA : OFFICIAL_DATA);
   const [category,setCategory] = useState("ALL");
   const [query,setQuery] = useState("");
   const [selected,setSelected] = useState<DataRecord|null>(null);
   const [hiddenIds,setHiddenIds] = useState<Set<string>>(new Set());
   const [scaleFactors,setScaleFactors] = useState<Record<string,number>>({});
-  const [metric,setMetric] = useState<string>(politicalDemo ? POLITICAL_TEST_METRICS[0] : OFFICIAL_METRICS[0]);
-  const [visibleMetrics,setVisibleMetrics] = useState<string[]>(politicalDemo ? [...POLITICAL_TEST_METRICS] : OFFICIAL_METRICS.slice(0,3));
+  const [metric,setMetric] = useState<string>(personalScreen ? "Valore" : politicalDemo ? POLITICAL_TEST_METRICS[0] : OFFICIAL_METRICS[0]);
+  const [visibleMetrics,setVisibleMetrics] = useState<string[]>(personalScreen ? ["Valore"] : politicalDemo ? [...POLITICAL_TEST_METRICS] : OFFICIAL_METRICS.slice(0,3));
   const [yearFrom,setYearFrom] = useState<number|null>(null);
   const [yearTo,setYearTo] = useState<number|null>(null);
   const [status,setStatus] = useState(italian
-    ?politicalDemo?"Serie storica Camera 2006–2025 caricata: una corsia per gruppo parlamentare e un edificio per anno.":`Esempio ufficiale caricato: ${OFFICIAL_METRICS.length} indicatori da fonti ufficiali.`
-    :politicalDemo?"Chamber of Deputies history, 2006–2025: one street per parliamentary group and one building per year.":`Official example loaded: ${OFFICIAL_METRICS.length} indicators from official sources.`);
+    ?personalScreen?"Data City pronta: carica una o più fonti per iniziare.":politicalDemo?"Serie storica Camera 2006–2025 caricata: una corsia per gruppo parlamentare e un edificio per anno.":`Esempio ufficiale caricato: ${OFFICIAL_METRICS.length} indicatori da fonti ufficiali.`
+    :personalScreen?"Data City ready: upload one or more sources to begin.":politicalDemo?"Chamber of Deputies history, 2006–2025: one street per parliamentary group and one building per year.":`Official example loaded: ${OFFICIAL_METRICS.length} indicators from official sources.`);
   const [isProcessing,setIsProcessing] = useState(false);
   const [isDragging,setIsDragging] = useState(false);
   const [citySuggestion,setCitySuggestion] = useState<DataCityAssistantSuggestion|null>(politicalDemo ? POLITICAL_TEST_SUGGESTION : null);
@@ -533,16 +533,16 @@ function DataRealityPage({personalScreen,politicalExample=false}:{personalScreen
         }
         const personalRecords = filterPersistableDataCityRecords(parsed.records);
         const hasPersonalRecords = personalRecords.length > 0;
-        setRawData(hasPersonalRecords ? personalRecords : POLITICAL_TEST_DATA);
-        setCitySuggestion(hasPersonalRecords ? parsed.suggestion : POLITICAL_TEST_SUGGESTION);
-        setCitySource(hasPersonalRecords ? parsed.source : POLITICAL_TEST_SOURCE);
+        setRawData(personalRecords);
+        setCitySuggestion(hasPersonalRecords ? parsed.suggestion : null);
+        setCitySource(hasPersonalRecords ? parsed.source : null);
         setCityMappings(hasPersonalRecords ? parsed.mappings ?? (
           parsed.suggestion && parsed.source
             ? [{ suggestion: parsed.suggestion, source: parsed.source }]
             : []
-        ) : [POLITICAL_TEST_MAPPING]);
-        setMetric(hasPersonalRecords ? parsed.view?.metric ?? OFFICIAL_METRICS[0] : POLITICAL_TEST_METRICS[0]);
-        setVisibleMetrics(hasPersonalRecords ? parsed.view?.visibleMetrics ?? OFFICIAL_METRICS.slice(0,3) : [...POLITICAL_TEST_METRICS]);
+        ) : []);
+        setMetric(hasPersonalRecords ? parsed.view?.metric ?? "Valore" : "Valore");
+        setVisibleMetrics(hasPersonalRecords ? parsed.view?.visibleMetrics ?? ["Valore"] : ["Valore"]);
         setCategory(hasPersonalRecords ? parsed.view?.category ?? "ALL" : "ALL");
         setYearFrom(hasPersonalRecords ? parsed.view?.yearFrom ?? null : null);
         setYearTo(hasPersonalRecords ? parsed.view?.yearTo ?? null : null);
@@ -553,11 +553,11 @@ function DataRealityPage({personalScreen,politicalExample=false}:{personalScreen
         setAppendSource(hasPersonalRecords);
         setStatus(hasPersonalRecords
           ?italian?"Data City personale ripristinata da questo browser.":"Personal Data City restored from this browser."
-          :italian?"Serie storica Camera 2006–2025 caricata: una corsia per gruppo parlamentare e un edificio per anno.":"Chamber of Deputies history loaded: one street per parliamentary group and one building per year.");
+          :italian?"Data City pronta: carica una o più fonti per iniziare.":"Data City ready: upload one or more sources to begin.");
       } else {
         setStatus(italian
-          ?"Serie storica Camera 2006–2025 caricata: una corsia per gruppo parlamentare e un edificio per anno."
-          :"Chamber of Deputies history loaded: one street per parliamentary group and one building per year.");
+          ?"Data City pronta: carica una o più fonti per iniziare."
+          :"Data City ready: upload one or more sources to begin.");
       }
     } catch (error) {
       setStatus(error instanceof Error
@@ -1043,8 +1043,6 @@ function DataRealityPage({personalScreen,politicalExample=false}:{personalScreen
           {!authLoading&&isAuthenticated&&<Button type="button" size="lg" className="mt-4 w-full bg-cyan-300 font-semibold text-slate-950 hover:bg-cyan-200" onClick={()=>fileInputRef.current?.click()} disabled={isProcessing||Boolean(pendingCity)||queuedFiles.length>0}><Upload className="mr-2 h-4 w-4"/>{uiCopy("Carica fonti e crea la città","Upload sources and create your city")}</Button>}
           {!authLoading&&!isAuthenticated&&<Link href="/login" className="mt-4 block rounded-lg bg-cyan-300 px-4 py-3 text-center text-sm font-semibold text-slate-950">{uiCopy("Accedi per iniziare a caricare","Sign in to start uploading")}</Link>}
           <p className="mt-2 text-[10px] text-slate-400">{uiCopy(`Fino a ${MAX_SOURCE_BATCH_FILES} file per volta · revisione prima di ogni aggiunta`,`Up to ${MAX_SOURCE_BATCH_FILES} files at a time · review before each addition`)}</p>
-          {!showingPoliticalTest&&<Link href="/analysis/data-reality" className="mt-3 inline-block text-xs text-cyan-200 underline underline-offset-2">{italian?"Vuoi vedere prima un esempio? Guarda Violenza domestica.":"Want to see an example first? Explore Domestic violence."}</Link>}
-          {!showingPoliticalTest&&<Link href="/analysis/data-reality/parties" className="mt-2 inline-block text-xs text-cyan-200 underline underline-offset-2">{italian?"Oppure guarda i gruppi parlamentari.":"Or explore parliamentary groups."}</Link>}
         </section>
       </div>}
       {isDragging&&personalScreen&&<div className="pointer-events-none absolute inset-3 z-30 grid place-items-center rounded-2xl border-2 border-dashed border-cyan-400 bg-slate-950/75 backdrop-blur-sm"><div className="text-center"><Upload className="mx-auto mb-2 h-8 w-8 text-cyan-400"/><p className="font-semibold">{italian?"Rilascia una fonte":"Drop a source"}</p><p className="mt-1 text-xs text-slate-400">CSV · XLSX · JSON · PDF · DOCX · TXT · MD</p></div></div>}
@@ -1103,8 +1101,10 @@ function DataRealityPage({personalScreen,politicalExample=false}:{personalScreen
             </div>
           </div>}
           {!isProcessing&&!pendingCity&&queuedFiles.length>0&&<Button type="button" size="sm" className="mt-2 h-7 w-full text-[10px]" onClick={processNextQueuedFile}>{italian?`Elabora il prossimo file (${queuedFiles.length} in coda)`:`Process next file (${queuedFiles.length} queued)`}</Button>}
-          <Link href="/analysis/data-reality" className="mt-2 block text-center text-[10px] text-cyan-300 underline">{italian?"Apri l'esempio violenza domestica":"Open domestic-violence example"}</Link>
-          <Link href="/analysis/data-reality/parties" className="mt-1 block text-center text-[10px] text-cyan-300 underline">{italian?"Apri l'esempio dei gruppi parlamentari":"Open parliamentary-groups example"}</Link>
+          <div className="mt-3 grid gap-2">
+            <Link href="/analysis/data-reality" className="rounded-lg border border-cyan-300/25 bg-cyan-300/10 px-3 py-2.5 text-center text-sm font-semibold text-cyan-100 underline-offset-4 hover:bg-cyan-300/15 hover:underline">{uiCopy("Esempio violenza domestica","Domestic violence example")}</Link>
+            <Link href="/analysis/data-reality/parties" className="rounded-lg border border-fuchsia-300/25 bg-fuchsia-300/10 px-3 py-2.5 text-center text-sm font-semibold text-fuchsia-100 underline-offset-4 hover:bg-fuchsia-300/15 hover:underline">{uiCopy("Esempio gruppi parlamentari","Parliamentary groups example")}</Link>
+          </div>
           <p role="status" aria-live="polite" className="mt-2 text-xs text-emerald-300">{status}</p>
           </>}
           {!personalScreen&&<div>
