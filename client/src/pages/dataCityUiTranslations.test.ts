@@ -22,6 +22,8 @@ describe("Data City UI translations", () => {
     expect(localizeDataCityUiCopy(italian, "it")).toBe(italian);
     expect(localizeDataCityUiCopy(italian, "fr")).toBe("Appliquer le brouillon");
     expect(localizeDataCityUiCopy(english, "es")).toBe("Aplicar borrador");
+    expect(localizeDataCityUiCopy("Esempio violenza domestica", "it")).toBe("Esempio violenza domestica");
+    expect(localizeDataCityUiCopy("Parliamentary groups example", "fr")).toBe("Exemple de groupes parlementaires");
   });
 
   it("localizes dynamic templates without losing or altering placeholder values", () => {
