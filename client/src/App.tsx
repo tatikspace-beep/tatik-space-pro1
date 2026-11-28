@@ -29,6 +29,12 @@ import DeveloperMarketplace from "./pages/DeveloperMarketplace";
 import PortalExplorer from "./pages/PortalExplorer";
 import RemoteSensing from "./pages/RemoteSensing";
 import MlStudio from "./pages/MlStudio";
+import DataReality, {
+  PersonalDataCity,
+  PoliticalDataCityExample,
+} from "./pages/DataReality";
+import LogicGames from "./pages/LogicGames";
+import AdvancedLogicGame from "./pages/AdvancedLogicGame";
 import SchoolProgram from "./pages/SchoolProgram";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { httpBatchLink } from "@trpc/client";
@@ -70,14 +76,19 @@ function Router() {
               : location.startsWith("/marketplace/developer") || location.startsWith("/marketplace/demo") ? currentTranslations.templateMarketplace
                 : location === "/analysis/portals" ? (language === "it" ? "Analisi dati" : "Data analysis")
                   : location === "/analysis/remote-sensing" ? (language === "it" ? "Telerilevamento e Machine Learning" : "Remote sensing & Machine Learning")
-                    : location === "/analysis/ml-studio" ? (language === "it" ? "ML Studio" : "ML Studio")
+                    : location === "/analysis/ml-studio" ? "ML Studio"
+                      : location === "/analysis/data-city-3d" ? "Data City 3D"
+                        : location === "/analysis/data-reality/parties" ? (language === "it" ? "Gruppi parlamentari · esempio Data City 3D" : "Parliamentary groups · Data City 3D example")
+                          : location === "/analysis/data-reality" ? (language === "it" ? "Violenza domestica · esempio Data City 3D" : "Domestic violence · Data City 3D example")
+                      : location === "/pausa-mentale" ? (language === "it" ? "Pausa mentale" : "Mind break")
+                        : location === "/sfida-logica-avanzata" ? (language === "it" ? "Enigma: sfida avanzata" : "Enigma: advanced challenge")
                 : currentShellCopy.notFoundTitle;
   const fallbackSeo = {
     title: `${routeTitle} | Tatik.space`,
     description: isPrivate ? currentTranslations.mustBeAuthenticatedToAccess : currentShellCopy.notFoundMessage,
     noIndex: true,
   };
-  const shouldNoIndex = isPrivate || !seo || Boolean(seo.noIndex);
+  const shouldNoIndex = isPrivate || location === "/analysis/data-city-3d" || location === "/analysis/data-reality/parties" || !seo || Boolean(seo.noIndex);
   return (
     <>
       <Seo
@@ -102,6 +113,12 @@ function Router() {
       <Route path={"/analysis/portals"} component={PortalExplorer} />
       <Route path={"/analysis/remote-sensing"} component={RemoteSensing} />
       <Route path={"/analysis/ml-studio"} component={MlStudio} />
+      <Route path={"/analysis/data-city-3d"} component={PersonalDataCity} />
+      <Route path={"/analysis/data-reality/parties"} component={PoliticalDataCityExample} />
+      <Route path={"/analysis/data-reality"} component={DataReality} />
+      <Route path={"/pausa-mentale"} component={LogicGames} />
+      <Route path={"/giochi-logica"} component={LogicGames} />
+      <Route path={"/sfida-logica-avanzata"} component={AdvancedLogicGame} />
       <Route path={"/files"} component={Files} />
       <Route path={"/templates"} component={Templates} />
       <Route path={"/collaboration"} component={Collaboration} />
