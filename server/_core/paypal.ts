@@ -117,6 +117,45 @@ export async function createPayPalSubscription(input: {
   });
 }
 
+export async function createPayPalOrder(input: {
+  amountCents: number;
+  returnUrl: string;
+  cancelUrl: string;
+}) {
+  const amount = (input.amountCents / 100).toFixed(2);
+  return paypalRequest("/v2/checkout/orders", {
+    method: "POST",
+    body: JSON.stringify({
+      intent: "CAPTURE",
+      purchase_units: [{
+        custom_id: "donation",
+        description: "Tatik.space independent development donation",
+        amount: {
+          currency_code: "EUR",
+          value: amount,
+        },
+      }],
+      payment_source: {
+        paypal: {
+          experience_context: {
+            brand_name: "Tatik.space",
+            landing_page: "LOGIN",
+            user_action: "PAY_NOW",
+            return_url: input.returnUrl,
+            cancel_url: input.cancelUrl,
+          },
+        },
+      },
+    }),
+  });
+}
+
+export async function capturePayPalOrder(orderId: string) {
+  return paypalRequest(`/v2/checkout/orders/${encodeURIComponent(orderId)}/capture`, {
+    method: "POST",
+  });
+}
+
 export async function getPayPalSubscription(subscriptionId: string) {
   return paypalRequest(`/v1/billing/subscriptions/${encodeURIComponent(subscriptionId)}`);
 }

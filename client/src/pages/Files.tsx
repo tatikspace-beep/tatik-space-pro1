@@ -10,6 +10,7 @@ import { Loader2, Download, Trash2, Copy, Move, Cloud, FolderOpen, Code2, Star }
 import { toast } from 'sonner';
 import { useLocation } from 'wouter';
 import { FREE_TEMPLATES, TemplateMetadata } from '@/data/templates';
+import { ADDITIONAL_FREE_TEMPLATES } from '@/data/additionalFreeTemplates';
 import { filesPageCopy, formatFilesCopy } from '@/lib/filesPageCopy';
 // PromoBox is rendered globally via App.tsx
 
@@ -68,6 +69,7 @@ export default function Files() {
   const getTemplateCodeMutation = trpc.templatePurchases.getCode.useMutation();
   const templateCatalog: Array<TemplateMetadata & { code?: string }> = [
     ...FREE_TEMPLATES,
+    ...ADDITIONAL_FREE_TEMPLATES,
     ...(templateCatalogQuery.data ?? []),
   ];
 

@@ -3,10 +3,12 @@ import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { documentationPageCopy, supportedExtensions } from '@/lib/documentationPageCopy';
 import { AITransparencySection } from '@/components/AITransparencySection';
+import { featureContentCopy } from '@/lib/featureContentCopy';
 
 export default function Documentation() {
   const { language } = useLanguage();
   const copy = documentationPageCopy[language] ?? documentationPageCopy.en;
+  const featureCopy = featureContentCopy[language] ?? featureContentCopy.en;
 
   return (
     <div className="min-h-screen bg-background">
@@ -56,6 +58,20 @@ export default function Documentation() {
               <h3 className="text-xl font-semibold mb-4">{copy.availabilityHeading}</h3>
               <p className="text-muted-foreground mb-3">{copy.deployment}</p>
               <p className="text-muted-foreground">{copy.collaboration}</p>
+            </section>
+
+            <section className="mb-8">
+              <h3 className="text-xl font-semibold mb-4">{featureCopy.documentation.analyticsHeading}</h3>
+              <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                {featureCopy.documentation.analytics.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </section>
+
+            <section className="mb-8">
+              <h3 className="text-xl font-semibold mb-4">{featureCopy.documentation.sponsorHeading}</h3>
+              <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                {featureCopy.documentation.sponsor.map((item) => <li key={item}>{item}</li>)}
+              </ul>
             </section>
 
             <section className="mb-8">

@@ -11,6 +11,7 @@ import { contactPageTitles } from "@/lib/contactFormTranslations";
 import { blogPageCopy } from "@/lib/blogPageCopy";
 import { deploymentPageCopy } from "@/lib/deploymentPageCopy";
 import { collaborationPageCopy } from "@/lib/collaborationPageCopy";
+import { featureContentCopy } from "@/lib/featureContentCopy";
 
 const SITE_URL = "https://www.tatik.space";
 const OPEN_GRAPH_LOCALES: Record<string, string> = {
@@ -56,6 +57,7 @@ export function Seo({ title, description, path, noIndex = false, type = "website
   const localizedSchools = schoolProgramCopy[locale] ?? schoolProgramCopy.en;
   const localizedDeployment = deploymentPageCopy[locale] ?? deploymentPageCopy.en;
   const localizedCollaboration = collaborationPageCopy[locale] ?? collaborationPageCopy.en;
+  const localizedFeature = featureContentCopy[locale] ?? featureContentCopy.en;
   const localizedSeo = seoPath === "/marketplace"
     ? { title: localizedCommercial.marketplaceTitle, description: localizedCommercial.marketplaceDescription }
     : seoPath === "/pricing"
@@ -69,6 +71,8 @@ export function Seo({ title, description, path, noIndex = false, type = "website
                 title: `${localizedCollaboration.title} | Tatik.space`,
                 description: localizedCollaboration.tagline,
               }
+        : seoPath === "/sponsor"
+          ? { title: `${localizedFeature.sponsor.title} | Tatik.space`, description: localizedFeature.sponsor.intro }
         : seoPath === "/support"
           ? { title: localizedSupport.seoTitle, description: localizedSupport.seoDescription }
           : seoPath === "/documentation"
@@ -86,8 +90,8 @@ export function Seo({ title, description, path, noIndex = false, type = "website
                   : { title: "Data analysis | Tatik.space", description: "Analyze official time series, import datasets and compare data with statistical methods." }
                 : seoPath === "/analysis/remote-sensing"
                   ? locale === "it"
-                    ? { title: "Telerilevamento e Machine Learning | Tatik.space", description: "Analizza scene Sentinel-2 L2A con Random Forest e SVM e genera una mappa GeoTIFF per la tua area di studio." }
-                    : { title: "Remote sensing & Machine Learning | Tatik.space", description: "Analyze Sentinel-2 L2A scenes with Random Forest and SVM and produce a GeoTIFF map for your area of interest." }
+                    ? { title: "Telerilevamento Sentinel-2 e classificazione | Tatik.space", description: "Analizza scene Sentinel-2 L2A, indici spettrali e classificatori Random Forest e SVM. Esporta la mappa GeoTIFF e il rapporto tecnico." }
+                    : { title: "Sentinel-2 Remote Sensing & Classification | Tatik.space", description: "Analyze Sentinel-2 L2A scenes, spectral indices, and Random Forest and SVM classifiers. Export a GeoTIFF map and technical report." }
                   : seoPath === "/analysis/ml-studio"
                     ? locale === "it"
                       ? { title: "ML Studio | Tatik.space", description: "Addestra e confronta modelli Random Forest, SVM e Ridge su dati tabellari in diversi settori." }
@@ -109,6 +113,11 @@ export function Seo({ title, description, path, noIndex = false, type = "website
       <html lang={locale} />
       <title>{pageTitle}</title>
       <meta name="description" content={pageDescription} />
+      {seoPath === "/" ? (
+        <meta name="keywords" content="IDE web cloud, editor di codice online, sviluppo web, AI coding assistant, anteprima web, backup automatici, template web, marketplace, analisi dati, Sentinel-2, remote sensing, machine learning, Tatik.space Pro" />
+      ) : seoPath === "/analysis/remote-sensing" ? (
+        <meta name="keywords" content="remote sensing, earth observation, satellite imagery analysis, telerilevamento, Sentinel-2 L2A, multispectral imagery, spectral indices, Random Forest, SVM, GeoTIFF, land cover classification" />
+      ) : null}
       <meta name="robots" content={noIndex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
       <link rel="canonical" href={canonical} />
       <meta property="og:type" content={type} />
@@ -138,7 +147,7 @@ export function Seo({ title, description, path, noIndex = false, type = "website
 
 export const PUBLIC_SEO: Record<string, Omit<SeoProps, "path">> = {
   "/": {
-    title: "Tatik.space Pro | Editor di codice online con AI",
+    title: "Tatik.space Pro | IDE Web con AI e analisi dati",
     description: publicHomeCopy.it.seoDescription,
   },
   "/marketplace": {
@@ -166,6 +175,10 @@ export const PUBLIC_SEO: Record<string, Omit<SeoProps, "path">> = {
     title: "Supporto Tatik.space",
     description: "Trova risposte su accesso tramite link email, editor, backup, acquisti di template e programma scuole Tatik.space Pro.",
   },
+  "/sponsor": {
+    title: "Sponsorizzazioni e donazioni | Tatik.space",
+    description: "Sostieni Tatik.space o diventa sponsor ufficiale dell’IDE Cloud e della piattaforma di Analisi Dati.",
+  },
   "/schools": {
     title: "Programma scuole | Tatik.space Pro",
     description: "Le scuole possono richiedere un corso di 30 giorni per un massimo di 30 studenti. L’attivazione richiede l’approvazione Tatik; gli inviti sono gestiti tramite token.",
@@ -175,8 +188,24 @@ export const PUBLIC_SEO: Record<string, Omit<SeoProps, "path">> = {
     description: "Analizza serie storiche ufficiali, importa dataset e confronta dati con metodi statistici.",
   },
   "/analysis/remote-sensing": {
-    title: "Telerilevamento e Machine Learning | Tatik.space",
-    description: "Analizza scene Sentinel-2 L2A con Random Forest e SVM e genera una mappa GeoTIFF per la tua area di studio.",
+    title: "Telerilevamento Sentinel-2 e classificazione | Tatik.space",
+    description: "Analizza scene Sentinel-2 L2A, indici spettrali e classificatori Random Forest e SVM. Esporta la mappa GeoTIFF e il rapporto tecnico.",
+  },
+  "/analysis/data-reality": {
+    title: "Violenza domestica in realtà virtuale | Tatik.space",
+    description: "Esplora dati aggregati anonimi su violenza domestica, minori, denunce, archiviazioni, traumi e mortalità.",
+  },
+  "/pausa-mentale": {
+    title: "Pausa mentale | Tatik.space",
+    description: "Fai una pausa con sfide di logica, sequenze, deduzione e ragionamento per bambini, ragazzi e adulti.",
+  },
+  "/pausa-mentale/percorso": {
+    title: "Percorso Coding e Data Analysis per ragazzi | Tatik.space",
+    description: "128 attività pratiche per età 5–17 anni, con sessioni personalizzabili, timer e progressi salvabili.",
+  },
+  "/sfida-logica-avanzata": {
+    title: "Enigma: sfida avanzata | Tatik.space",
+    description: "Affronta enigmi avanzati di deduzione, codici e ragionamento per fasce d'età, con spiegazioni dopo ogni risposta.",
   },
   "/deployment": {
     title: "Pubblicazione con provider esterni | Tatik.space Pro",

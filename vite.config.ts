@@ -143,11 +143,11 @@ export default defineConfig({
     open: true,
     proxy: {
       "/api": {
-        target: process.env.VITE_API_URL || "http://localhost:3001",
+        target: process.env.VITE_API_URL || "http://localhost:3000",
         changeOrigin: true,
       },
       "/__dev": {
-        target: process.env.VITE_API_URL || "http://localhost:3001",
+        target: process.env.VITE_API_URL || "http://localhost:3000",
         changeOrigin: true,
       },
       "/auth": {

@@ -30,12 +30,36 @@ export type DocumentAnalysisResult = {
     sheetCount?: number;
   };
   extractedTextPreview: string;
+  extractedText?: string;
   analysis: {
     references: Array<{ label: string; url: string; reason: string }>;
     specialized: { title: string; workflow: string[] } | null;
     note: string;
   };
   processing: string;
+};
+
+export type DataCityAssistantSuggestion = {
+  provider: string;
+  summary: string;
+  yearColumn: string | null;
+  titleColumn: string | null;
+  categoryColumn: string | null;
+  geographyColumn: string | null;
+  filterColumns: string[];
+  metricColumns: string[];
+  unit: string;
+  aggregation: "sum" | "latest";
+  comparison: "annual" | "none";
+  measureKind: "count" | "percentage" | "currency" | "other";
+  notes: string[];
+  records: Array<{
+    year: number;
+    title: string;
+    category: string;
+    values: Record<string, number>;
+    evidence: string;
+  }>;
 };
 
 export type OfficialSeries = {
@@ -236,8 +260,14 @@ type DataInsightTarget = {
 };
 
 function getServiceTarget(path: string): DataInsightTarget {
-  const vercelUrl = process.env.VERCEL_ENV === "preview" ? process.env.VERCEL_URL : undefined;
-  if (!ENV.dataInsightApiUrl && !vercelUrl) {
+  const vercelUrl = process.env.VERCEL_URL;
+  const vercelFunctionBaseUrl = process.env.VERCEL_ENV === "production"
+    ? process.env.APP_URL
+    : vercelUrl
+      ? `https://${vercelUrl}`
+      : undefined;
+  const vercelFunction = !ENV.dataInsightApiUrl && Boolean(vercelFunctionBaseUrl);
+  if (!ENV.dataInsightApiUrl && !vercelFunction) {
     throw new TRPCError({
       code: "PRECONDITION_FAILED",
       message: "Il servizio Data Insight non e configurato.",
@@ -245,9 +275,9 @@ function getServiceTarget(path: string): DataInsightTarget {
   }
 
   let base: URL;
-  const vercelPreview = !ENV.dataInsightApiUrl && Boolean(vercelUrl);
+  const vercelPreview = vercelFunction && process.env.VERCEL_ENV === "preview";
   try {
-    base = new URL(ENV.dataInsightApiUrl || `https://${vercelUrl}`);
+    base = new URL(ENV.dataInsightApiUrl || vercelFunctionBaseUrl || "");
   } catch {
     throw new TRPCError({
       code: "INTERNAL_SERVER_ERROR",
@@ -261,7 +291,7 @@ function getServiceTarget(path: string): DataInsightTarget {
       message: "Il servizio Data Insight remoto deve usare HTTPS.",
     });
   }
-  const apiKey = (vercelPreview ? ENV.dataInsightApiKey || ENV.cookieSecret : ENV.dataInsightApiKey) ?? "";
+  const apiKey = (vercelFunction ? ENV.dataInsightApiKey || ENV.cookieSecret : ENV.dataInsightApiKey) ?? "";
   if (!isLoopback && !apiKey) {
     throw new TRPCError({
       code: "PRECONDITION_FAILED",
@@ -274,10 +304,10 @@ function getServiceTarget(path: string): DataInsightTarget {
       message: "La chiave del servizio Data Insight deve contenere almeno 32 caratteri.",
     });
   }
-  if (vercelPreview) {
+  if (vercelFunction) {
     const url = new URL("/api/data_insight", base);
     url.searchParams.set("path", path);
-    return { url, apiKey, vercelPreview: true };
+    return { url, apiKey, vercelPreview };
   }
 
   return {

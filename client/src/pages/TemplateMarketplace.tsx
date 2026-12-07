@@ -3,17 +3,20 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Zap, Copy, Star, Lock, ShoppingCart, Heart, Code2, Eye, ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
+import { Zap, Copy, Lock, ShoppingCart, Heart, Code2, Eye, ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
 import { toast } from 'sonner';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/_core/hooks/useAuth';
 import { FREE_TEMPLATES, TemplateMetadata } from '@/data/templates';
+import { ADDITIONAL_FREE_TEMPLATES } from '@/data/additionalFreeTemplates';
 import { trpc } from '@/lib/trpc';
 import { useLocation } from 'wouter';
 import { DeveloperTemplateListings } from '@/components/DeveloperTemplateListings';
 import { commercialSeoCopy } from '@/lib/commercialSeoCopy';
 import { templateMarketplaceUiCopy } from '@/lib/templateMarketplaceUiCopy';
 import { getLocalizedTemplateDescription, getLocalizedTemplateName } from '@/lib/templateMarketplaceContentCopy';
+import { sortTemplatesBySearchDemand } from '@/lib/templateSearchDemand';
+import { templatePreviewDataUrl } from '@/lib/templatePreview';
 import { AdBanner } from '@/components/AdBanner';
 
 type MarketplaceTemplate = TemplateMetadata & { code?: string };
@@ -40,6 +43,7 @@ export default function TemplateMarketplace() {
     const [previewZoom, setPreviewZoom] = useState(100);
     const allTemplates: MarketplaceTemplate[] = [
         ...FREE_TEMPLATES,
+        ...ADDITIONAL_FREE_TEMPLATES,
         ...(premiumCatalogQuery.data ?? []),
     ];
 
@@ -104,7 +108,7 @@ export default function TemplateMarketplace() {
     };
 
     const filtered = useMemo(() => {
-        return allTemplates.filter(t => {
+        const matchingTemplates = allTemplates.filter(t => {
             const localizedName = getLocalizedTemplateName(t.id, t.name, language);
             const localizedDescription = getLocalizedTemplateDescription(t.id, t.description, language);
             const matchSearch = !searchQuery ||
@@ -127,11 +131,10 @@ export default function TemplateMarketplace() {
                 (priceFilter === 'paid' && t.isPremium);
 
             return matchSearch && matchCat && matchTech && matchPrice;
-        }).sort((a, b) => {
-            if (sortBy === 'popular') return (b.uses || 0) - (a.uses || 0);
-            if (sortBy === 'recent') return b.id.localeCompare(a.id);
-            return 0;
         });
+        if (sortBy === 'popular') return sortTemplatesBySearchDemand(matchingTemplates);
+        if (sortBy === 'recent') return matchingTemplates.sort((a, b) => b.id.localeCompare(a.id));
+        return matchingTemplates;
     }, [allTemplates, language, searchQuery, selectedCategory, selectedTech, priceFilter, sortBy]);
 
     // Load purchases list to determine access locally
@@ -344,7 +347,7 @@ export default function TemplateMarketplace() {
                         <div className="text-xs space-y-1">
                             <div className="flex justify-between">
                                 <span className="text-muted-foreground">{ui.freeTemplates}</span>
-                                <span className="font-medium">{FREE_TEMPLATES.length}</span>
+                                <span className="font-medium">{FREE_TEMPLATES.length + ADDITIONAL_FREE_TEMPLATES.length}</span>
                             </div>
                             <div className="flex justify-between">
                                 <span className="text-muted-foreground">{ui.premiumTemplates}</span>
@@ -412,7 +415,9 @@ export default function TemplateMarketplace() {
                                     <div className="relative h-60 bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 overflow-hidden flex-shrink-0 border-b border-border/30">
                                         {template.isPremium ? (
                                             <img
-                                                src={`/template-previews/${template.id}.jpg`}
+                                                src={template.id.startsWith('premium-')
+                                                    ? templatePreviewDataUrl(template)
+                                                    : `/template-previews/${template.id}.jpg`}
                                                 alt={`${ui.previewAlt} ${getLocalizedTemplateName(template.id, template.name, language)}`}
                                                 className="pointer-events-none h-full w-full object-cover object-top"
                                             />
@@ -432,15 +437,6 @@ export default function TemplateMarketplace() {
                                             onClick={() => handleViewTemplate(template)}
                                             className="absolute inset-0 z-[1] w-full cursor-zoom-in"
                                         />
-
-                                        {/* Top-left rating badge */}
-                                        {template.rating && (
-                                            <div className="pointer-events-none absolute top-3 left-3 z-10 flex items-center gap-2 bg-black/60 text-white text-xs px-2 py-1 rounded-md backdrop-blur">
-                                                <Star className="h-3 w-3 text-amber-400" />
-                                                <span className="font-medium">{template.rating}</span>
-                                                <span className="opacity-70 text-[11px]">· {template.uses}</span>
-                                            </div>
-                                        )}
 
                                         {/* Hover actions overlay */}
                                         <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
@@ -503,12 +499,6 @@ export default function TemplateMarketplace() {
                                                     {t}
                                                 </Badge>
                                             ))}
-                                            {template.rating && (
-                                                <div className="flex items-center gap-1 text-[10px] text-amber-600 dark:text-amber-400">
-                                                    <Star className="h-3 w-3 fill-current" />
-                                                    <span className="font-medium">{template.rating}</span>
-                                                </div>
-                                            )}
                                         </div>
 
                                         {/* Divider */}
@@ -608,18 +598,11 @@ export default function TemplateMarketplace() {
                                                 ✓ {ui.freeBadge}
                                             </Badge>
                                         )}
-                                        {selectedTemplate.rating && (
-                                            <Badge variant="outline" className="gap-1">
-                                                <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                                                {selectedTemplate.rating}
-                                            </Badge>
-                                        )}
                                     </div>
                                 </div>
 
                                 {/* Meta info + Tech badges */}
                                 <div className="flex gap-4 items-center mt-4 text-xs text-muted-foreground">
-                                    <span>📊 {selectedTemplate.uses} {ui.uses}</span>
                                     <span>📂 {ui.categoryLabel}: {templateCategoryLabels[selectedTemplate.category.toLowerCase()] ?? selectedTemplate.category}</span>
                                     <div className="flex gap-1.5 flex-wrap">
                                         {selectedTemplate.tech.map(t => (
@@ -702,12 +685,36 @@ export default function TemplateMarketplace() {
                                     {detailView === 'preview' ? (
                                         <div className="h-full w-full overflow-auto bg-white">
                                             {selectedTemplate.isPremium ? (
-                                                <img
-                                                    src={`/template-previews/${selectedTemplate.id}.jpg`}
-                                                    alt={`${ui.previewAlt} ${getLocalizedTemplateName(selectedTemplate.id, selectedTemplate.name, language)}`}
-                                                    className="block h-auto max-w-none origin-top-left transition-[width] duration-150"
-                                                    style={{ width: `${previewZoom}%` }}
-                                                />
+                                                selectedTemplate.id.startsWith('premium-') ? (
+                                                    authorizedCode?.templateId === selectedTemplate.id ? (
+                                                        <iframe
+                                                            srcDoc={authorizedCode.code}
+                                                            title={`${ui.previewAlt}: ${getLocalizedTemplateName(selectedTemplate.id, selectedTemplate.name, language)}`}
+                                                            sandbox="allow-scripts"
+                                                            className="block border-0"
+                                                            style={{
+                                                                width: `${10000 / previewZoom}%`,
+                                                                height: `${10000 / previewZoom}%`,
+                                                                transform: `scale(${previewZoom / 100})`,
+                                                                transformOrigin: 'top left',
+                                                            }}
+                                                        />
+                                                    ) : (
+                                                        <img
+                                                            src={templatePreviewDataUrl(selectedTemplate)}
+                                                            alt={`${ui.previewAlt} ${getLocalizedTemplateName(selectedTemplate.id, selectedTemplate.name, language)}`}
+                                                            className="block h-auto max-w-none origin-top-left transition-[width] duration-150"
+                                                            style={{ width: `${previewZoom}%` }}
+                                                        />
+                                                    )
+                                                ) : (
+                                                    <img
+                                                        src={`/template-previews/${selectedTemplate.id}.jpg`}
+                                                        alt={`${ui.previewAlt} ${getLocalizedTemplateName(selectedTemplate.id, selectedTemplate.name, language)}`}
+                                                        className="block h-auto max-w-none origin-top-left transition-[width] duration-150"
+                                                        style={{ width: `${previewZoom}%` }}
+                                                    />
+                                                )
                                             ) : (
                                                 <iframe
                                                     srcDoc={selectedTemplate.code}

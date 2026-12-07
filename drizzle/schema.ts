@@ -1,4 +1,4 @@
-import { pgTable, serial, text, timestamp, varchar, integer, pgEnum, uniqueIndex, index } from "drizzle-orm/pg-core";
+import { pgTable, serial, text, timestamp, varchar, integer, pgEnum, uniqueIndex, index, jsonb } from "drizzle-orm/pg-core";
 
 /**
  * Core user table backing auth flow.
@@ -31,6 +31,16 @@ export const users = pgTable("users", {
 
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
+
+export const pausaMentaleProgress = pgTable("pausa_mentale_progress", {
+  id: serial("id").primaryKey(),
+  userId: integer("userId").notNull().unique().references(() => users.id, { onDelete: "cascade" }),
+  ageGroup: varchar("ageGroup", { length: 10 }).notNull(),
+  minutesPerSession: integer("minutesPerSession").notNull(),
+  sessionsPerWeek: integer("sessionsPerWeek").notNull(),
+  completedMinutes: jsonb("completedMinutes").$type<Record<string, number>>().notNull().default({}),
+  updatedAt: timestamp("updatedAt").defaultNow().notNull(),
+});
 
 /**
  * Projects table - stores user projects

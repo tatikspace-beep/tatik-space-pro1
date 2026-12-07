@@ -23,10 +23,8 @@ export function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
 
   const submitContactMutation = trpc.contact.submit.useMutation({
-    onSuccess: (result) => {
-      toast.success(result.delivery === 'email'
-        ? formCopy.sentSuccessfully
-        : formCopy.savedPending);
+    onSuccess: () => {
+      toast.success(formCopy.savedPending);
       setFormData({ name: '', email: '', subject: '', message: '' });
       setSubmitted(true);
       setTimeout(() => setSubmitted(false), 3000);

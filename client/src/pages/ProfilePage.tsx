@@ -37,6 +37,7 @@ import BannerMonetizationWidget from '@/components/BannerMonetizationWidget';
 import BannerMonetizationDetails from '@/components/BannerMonetizationDetails';
 
 import { FREE_TEMPLATES } from '@/data/templates';
+import { ADDITIONAL_FREE_TEMPLATES } from '@/data/additionalFreeTemplates';
 import { profilePageCopy } from '@/lib/profilePageCopy';
 
 export default function ProfilePage() {
@@ -85,7 +86,7 @@ export default function ProfilePage() {
         enabled: !!user,
     });
     const premiumCatalogQuery = trpc.templatePurchases.catalog.useQuery();
-    const templateCatalog = [...FREE_TEMPLATES, ...(premiumCatalogQuery.data ?? [])];
+    const templateCatalog = [...FREE_TEMPLATES, ...ADDITIONAL_FREE_TEMPLATES, ...(premiumCatalogQuery.data ?? [])];
     const getTemplateCodeMutation = trpc.templatePurchases.getCode.useMutation();
     const resolveTemplateCode = async (template: (typeof templateCatalog)[number]) => {
         if ('code' in template && typeof template.code === 'string') return template.code;

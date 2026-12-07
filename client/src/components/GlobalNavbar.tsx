@@ -24,6 +24,7 @@ import {
 import { Link, useLocation } from 'wouter';
 import ProfileBadge from '@/components/ProfileBadge';
 import { siteSurfaceCopy } from '@/lib/siteSurfaceCopy';
+import { featureContentCopy } from '@/lib/featureContentCopy';
 
 const languages = [
   { code: 'en', name: 'English', flag: '🇺🇸' },
@@ -53,9 +54,10 @@ export function GlobalNavbar() {
   const { user, isAuthenticated, logout, login } = useAuth();
   const { language, setLanguage, t } = useLanguage();
   const copy = siteSurfaceCopy[language];
+  const sponsorLabel = (featureContentCopy[language] ?? featureContentCopy.en).sponsorLink;
   const analysisNav = language === "it"
-    ? { title: "Analitica", portals: "Analisi dati", remoteSensing: "Telerilevamento e ML", mlStudio: "ML Studio (altri settori)" }
-    : { title: "Analytics", portals: "Data analysis", remoteSensing: "Remote sensing & ML", mlStudio: "ML Studio (all sectors)" };
+    ? { title: "Analitica", portals: "Analisi dati", remoteSensing: "Telerilevamento e ML", mlStudio: "ML Studio (altri settori)", dataReality: "Data City 3D" }
+    : { title: "Analytics", portals: "Data analysis", remoteSensing: "Remote sensing & ML", mlStudio: "ML Studio (all sectors)", dataReality: "Data City 3D" };
   const { currentProject } = useProject();
   const [location, setLocation] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -227,9 +229,16 @@ export function GlobalNavbar() {
                 <Link href="/analysis/ml-studio" onClick={() => setOpenNavDropdown(null)} className="block px-3 py-2 rounded-md hover:bg-accent text-sm">
                   {analysisNav.mlStudio}
                 </Link>
+                <Link href="/analysis/data-city-3d" onClick={() => setOpenNavDropdown(null)} className="block px-3 py-2 rounded-md hover:bg-accent text-sm">
+                  {analysisNav.dataReality}
+                </Link>
               </div>
             </div>
           </div>
+
+          <Link href="/pausa-mentale" className="flex items-center px-3 py-2 rounded-md hover:bg-accent transition-colors">
+            <span className="font-medium">{language === "it" ? "Pausa mentale" : "Mind break"}</span>
+          </Link>
 
           <div
             className="relative"
@@ -263,6 +272,9 @@ export function GlobalNavbar() {
                 </Link>
                 <Link href="/support" className="block px-3 py-2 rounded-md hover:bg-accent text-sm">
                   {t.support}
+                </Link>
+                <Link href="/sponsor" className="block px-3 py-2 rounded-md hover:bg-accent text-sm">
+                  {sponsorLabel}
                 </Link>
               </div>
             </div>
@@ -354,11 +366,14 @@ export function GlobalNavbar() {
             <Link href="/analysis/portals" className="rounded-md px-3 py-2 hover:bg-accent" onClick={() => setMobileMenuOpen(false)}>{analysisNav.portals}</Link>
             <Link href="/analysis/remote-sensing" className="rounded-md px-3 py-2 hover:bg-accent" onClick={() => setMobileMenuOpen(false)}>{analysisNav.remoteSensing}</Link>
             <Link href="/analysis/ml-studio" className="rounded-md px-3 py-2 hover:bg-accent" onClick={() => setMobileMenuOpen(false)}>{analysisNav.mlStudio}</Link>
+            <Link href="/analysis/data-city-3d" className="rounded-md px-3 py-2 hover:bg-accent" onClick={() => setMobileMenuOpen(false)}>{analysisNav.dataReality}</Link>
+            <Link href="/pausa-mentale" className="rounded-md px-3 py-2 hover:bg-accent" onClick={() => setMobileMenuOpen(false)}>{language === "it" ? "Pausa mentale" : "Mind break"}</Link>
             <span className="px-3 pt-2 text-xs font-semibold uppercase text-muted-foreground">{t.resources}</span>
             <Link href="/documentation" className="rounded-md px-3 py-2 hover:bg-accent" onClick={() => setMobileMenuOpen(false)}>{t.documentation}</Link>
             <Link href="/tutorials" className="rounded-md px-3 py-2 hover:bg-accent" onClick={() => setMobileMenuOpen(false)}>{t.tutorials}</Link>
             <Link href="/blog" className="rounded-md px-3 py-2 hover:bg-accent" onClick={() => setMobileMenuOpen(false)}>{t.blog}</Link>
             <Link href="/support" className="rounded-md px-3 py-2 hover:bg-accent" onClick={() => setMobileMenuOpen(false)}>{t.support}</Link>
+            <Link href="/sponsor" className="rounded-md px-3 py-2 hover:bg-accent" onClick={() => setMobileMenuOpen(false)}>{sponsorLabel}</Link>
             <Link href="/pricing" className="rounded-md px-3 py-2 hover:bg-accent" onClick={() => setMobileMenuOpen(false)}>
               {t.pricing}
             </Link>
