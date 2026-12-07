@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useAuth } from '@/_core/hooks/useAuth';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { featureContentCopy } from '@/lib/featureContentCopy';
 import { useTranslation } from 'react-i18next';
 import { useProject } from '@/contexts/ProjectContext';
 import { trpc } from '@/lib/trpc';
@@ -47,9 +48,54 @@ import { Helmet } from "react-helmet-async";
 
 const normalizeExplorerPath = (path: string) => path.split('/').filter(Boolean).join('/');
 
+function EditorPreviewMirror({ depth = 4 }: { depth?: number }) {
+  if (depth <= 0) {
+    return (
+      <div className="h-full flex items-center justify-center bg-slate-950 text-cyan-400 text-2xl font-semibold">
+        &infin;
+      </div>
+    );
+  }
+
+  return (
+    <div className="h-full w-full flex flex-col overflow-hidden bg-slate-900">
+      <div className="h-8 shrink-0 flex items-center justify-between border-b border-slate-700 bg-slate-800 px-3 text-[10px] text-slate-300">
+        <span className="font-semibold text-white">Tatik.space <span className="ml-1 rounded bg-slate-600 px-1 py-0.5 text-[8px]">PRO</span></span>
+        <span className="hidden sm:inline">Soluzioni · Analisi · Risorse</span>
+      </div>
+      <div className="min-h-0 flex-1 flex">
+        <div className="w-[42%] border-r border-slate-700 bg-slate-950 p-3 font-mono text-[10px] leading-5 text-slate-300 select-none">
+          <div className="mb-2 text-sky-400">index.html</div>
+          <div><span className="text-pink-400">&lt;main</span> <span className="text-amber-300">class</span>=<span className="text-emerald-400">&quot;workspace&quot;</span><span className="text-pink-400">&gt;</span></div>
+          <div className="pl-3"><span className="text-pink-400">&lt;h1&gt;</span>Tatik.space<span className="text-pink-400">&lt;/h1&gt;</span></div>
+          <div className="pl-3"><span className="text-pink-400">&lt;section</span> <span className="text-amber-300">id</span>=<span className="text-emerald-400">&quot;preview&quot;</span><span className="text-pink-400">&gt;</span></div>
+          <div className="pl-6 text-slate-500">/* {depth} */</div>
+          <div><span className="text-pink-400">&lt;/main&gt;</span></div>
+        </div>
+        <div className="w-[58%] flex flex-col bg-white">
+          <div className="h-8 shrink-0 flex items-center justify-between border-b border-slate-200 bg-slate-100 px-3 text-[10px] text-slate-700">
+            <span>Anteprima</span>
+            <span className="rounded border border-slate-300 px-2 py-0.5">Aggiorna</span>
+          </div>
+          <div className="relative min-h-0 flex-1 overflow-hidden bg-slate-50">
+            {depth > 0 ? (
+              <div className="absolute inset-2 opacity-95">
+                <EditorPreviewMirror depth={depth - 1} />
+              </div>
+            ) : (
+              <EditorPreviewMirror depth={0} />
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function EditorApp() {
   const { user, loading: authLoading } = useAuth();
   const { language } = useLanguage();
+  const sponsorLabel = (featureContentCopy[language] ?? featureContentCopy.en).sponsorLink;
   const { t: i18nT } = useTranslation();
   const editorText = (key: EditorAppCopyKey, values: Record<string, string | number> = {}) =>
     getEditorAppCopy(language, key, values);
@@ -2598,16 +2644,32 @@ export default function EditorApp() {
 
   if (!user) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-900">
-        <Card className="p-8 max-w-md text-center">
-          <h2 className="text-2xl font-bold mb-4">{editorText('accessRequired')}</h2>
-          <p className="text-muted-foreground mb-6">
-            {editorText('accessPrompt')}
-          </p>
-          <Button asChild>
-            <a href="/login">{i18nT('login')}</a>
-          </Button>
-        </Card>
+      <div className="editor-app-root relative h-screen overflow-hidden bg-slate-950">
+        <div
+          className="pointer-events-none h-full select-none opacity-45 blur-[1px]"
+          aria-hidden="true"
+          inert={true}
+        >
+          <EditorPreviewMirror />
+        </div>
+        <div
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/55 px-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="editor-access-title"
+        >
+          <Card className="w-full max-w-md p-8 text-center border-slate-700 bg-slate-900/95 shadow-2xl">
+            <h2 id="editor-access-title" className="mb-3 text-2xl font-bold text-white">
+              {editorText('accessRequired')}
+            </h2>
+            <p className="mb-6 text-sm leading-6 text-slate-300">
+              {editorText('accessPrompt')}
+            </p>
+            <Button asChild className="w-full">
+              <a href="/login?next=%2Feditor">{i18nT('login')}</a>
+            </Button>
+          </Card>
+        </div>
       </div>
     );
   }
@@ -2899,6 +2961,15 @@ export default function EditorApp() {
 
             <div className="p-3 border-t border-slate-700" style={{ position: 'relative' }}>
               <AdBanner position="sidebar" />
+            </div>
+
+            <div className="p-3 border-t border-slate-700">
+              <a
+                href="/sponsor"
+                className="flex min-h-11 w-full items-center justify-center rounded border border-rose-800/80 bg-rose-950/30 px-3 text-xs font-semibold text-rose-200 transition-colors hover:bg-rose-900/50 hover:text-white"
+              >
+                {sponsorLabel} Tatik.space
+              </a>
             </div>
 
             <div className="p-3 border-t border-slate-700" style={{ position: 'relative' }}>
