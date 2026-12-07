@@ -14,6 +14,7 @@ import Documentation from "./pages/Documentation";
 import Tutorials from "./pages/Tutorials";
 import Blog from "./pages/Blog";
 import Support from "./pages/Support";
+import Sponsor from "./pages/Sponsor";
 import Pricing from "./pages/Pricing";
 import Templates from "./pages/Templates";
 import Collaboration from "./pages/Collaboration";
@@ -37,6 +38,7 @@ import LogicGames from "./pages/LogicGames";
 import AdvancedLogicGame from "./pages/AdvancedLogicGame";
 import ChessGame from "./pages/ChessGame";
 import SchoolProgram from "./pages/SchoolProgram";
+import YoungProfessionalsPath from "./pages/YoungProfessionalsPath";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { httpBatchLink } from "@trpc/client";
 import { trpc } from "./lib/trpc";
@@ -111,6 +113,8 @@ function Router() {
       <Route path={"/profile"} component={ProfilePage} />
       <Route path={"/marketplace"} component={TemplateMarketplace} />
       <Route path={"/schools"} component={SchoolProgram} />
+      <Route path={"/pausa-mentale"} component={LogicGames} />
+      <Route path={"/pausa-mentale/percorso"} component={YoungProfessionalsPath} />
       <Route path={"/marketplace/developer"} component={DeveloperMarketplace} />
       <Route path={"/analysis/portals"} component={PortalExplorer} />
       <Route path={"/analysis/remote-sensing"} component={RemoteSensing} />
@@ -130,6 +134,7 @@ function Router() {
       <Route path={"/tutorials"} component={Tutorials} />
       <Route path={"/blog"} component={Blog} />
       <Route path={"/support"} component={Support} />
+      <Route path={"/sponsor"} component={Sponsor} />
       <Route path={"/pricing"} component={Pricing} />
       <Route path={"/pricing/free"} component={Pricing} />
       <Route path={"/pricing/pro"} component={Pricing} />

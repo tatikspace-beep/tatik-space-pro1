@@ -8,17 +8,19 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { commercialSeoCopy } from "@/lib/commercialSeoCopy";
 import { schoolProgramCopy } from "@/lib/schoolProgramCopy";
 import { schoolProgramTermsCopy } from "@/lib/schoolProgramTermsCopy";
+import { getSchoolWorkstationCopy } from "@/lib/schoolWorkstationCopy";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
+import TatikSchoolWorkstation from "@/components/TatikSchoolWorkstation";
 
 export default function SchoolProgram() {
   const { language } = useLanguage();
+  const workstationCopy = getSchoolWorkstationCopy(language);
   const copy = schoolProgramCopy[language] ?? schoolProgramCopy.en;
   const termsCopy = schoolProgramTermsCopy[language] ?? schoolProgramTermsCopy.en;
   const marketingCopy = commercialSeoCopy[language] ?? commercialSeoCopy.en;
   const { user, loading } = useAuth({
-    redirectOnUnauthenticated: true,
-    redirectPath: `${getLoginUrl()}?next=${encodeURIComponent("/schools")}`,
+    redirectOnUnauthenticated: false,
   });
   const [school, setSchool] = useState({ institutionName: "", institutionEmail: "" });
   const [studentEmail, setStudentEmail] = useState("");
@@ -83,7 +85,7 @@ export default function SchoolProgram() {
     onError: (error) => reportMutationError("student access revocation", error),
   });
 
-  if (loading || !user) return null;
+  if (loading) return null;
   const current = mySchool.data?.school;
   const activeMembership = myMembership.data;
 
@@ -109,7 +111,28 @@ export default function SchoolProgram() {
 
   return (
     <main className="max-w-5xl mx-auto p-4 md:p-8 space-y-6">
-      <Card>
+      <TatikSchoolWorkstation />
+
+      {!user && (
+        <Card>
+          <CardHeader>
+            <CardTitle>{marketingCopy.schoolsTitle.split(" |")[0]}</CardTitle>
+            <CardDescription>{marketingCopy.schoolsHeading}</CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-muted-foreground">
+              {marketingCopy.schoolsIntro}
+            </p>
+            <Button asChild>
+              <a href={`${getLoginUrl()}?next=${encodeURIComponent("/schools")}`}>
+                {workstationCopy.loginToManageInvites}
+              </a>
+            </Button>
+          </CardContent>
+        </Card>
+      )}
+
+      {user && <Card>
         <CardHeader>
           <CardTitle>{marketingCopy.schoolsTitle.split(" |")[0]}</CardTitle>
           <CardDescription>
@@ -200,9 +223,9 @@ export default function SchoolProgram() {
           )}
           {isStaff.error && <p role="alert" className="text-sm text-destructive">{copy.queryError}</p>}
         </CardContent>
-      </Card>
+      </Card>}
 
-      <Card>
+      {user && <Card>
         <CardHeader>
           <CardTitle>{copy.redeemTitle}</CardTitle>
           <CardDescription>{copy.redeemDescription}</CardDescription>
@@ -222,7 +245,7 @@ export default function SchoolProgram() {
             {redeemInvite.isPending ? copy.verifyingInvite : copy.redeemInvite}
           </Button>
         </CardContent>
-      </Card>
+      </Card>}
 
       {current?.status === "approved" && (
         <Card>

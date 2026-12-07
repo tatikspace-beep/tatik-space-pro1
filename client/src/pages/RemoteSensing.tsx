@@ -1763,6 +1763,36 @@ export default function RemoteSensing() {
           </p>
         </div>
       </section>
+      <section className="border-b bg-secondary/20">
+        <div className="container max-w-6xl px-4 py-10">
+          <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
+            {language === "it"
+              ? "Dai dati satellitari ai risultati in 3 semplici passaggi"
+              : "From satellite data to insights in 3 simple steps"}
+          </h2>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {(language === "it"
+              ? [
+                  ["1. Seleziona l’area", "Scegli la zona geografica da monitorare sul workflow geospaziale."],
+                  ["2. Applica l’analisi", "Usa indici spettrali e confronta Random Forest con SVM lineare."],
+                  ["3. Esamina ed esporta", "Controlla le metriche e scarica la mappa GeoTIFF e il rapporto tecnico."],
+                ]
+              : [
+                  ["1. Select your area", "Choose the geographic area to monitor in the geospatial workflow."],
+                  ["2. Apply the analysis", "Use spectral indices and compare Random Forest with a linear SVM."],
+                  ["3. Inspect and export", "Review the metrics and download the GeoTIFF map and technical report."],
+                ]
+            ).map(([title, description]) => (
+              <Card key={title}>
+                <CardHeader>
+                  <CardTitle className="text-lg">{title}</CardTitle>
+                  <CardDescription>{description}</CardDescription>
+                </CardHeader>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
       <section className="container max-w-6xl space-y-8 px-4 py-10">
         <Card>
           <CardHeader>

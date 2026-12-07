@@ -30,12 +30,36 @@ export type DocumentAnalysisResult = {
     sheetCount?: number;
   };
   extractedTextPreview: string;
+  extractedText?: string;
   analysis: {
     references: Array<{ label: string; url: string; reason: string }>;
     specialized: { title: string; workflow: string[] } | null;
     note: string;
   };
   processing: string;
+};
+
+export type DataCityAssistantSuggestion = {
+  provider: string;
+  summary: string;
+  yearColumn: string | null;
+  titleColumn: string | null;
+  categoryColumn: string | null;
+  geographyColumn: string | null;
+  filterColumns: string[];
+  metricColumns: string[];
+  unit: string;
+  aggregation: "sum" | "latest";
+  comparison: "annual" | "none";
+  measureKind: "count" | "percentage" | "currency" | "other";
+  notes: string[];
+  records: Array<{
+    year: number;
+    title: string;
+    category: string;
+    values: Record<string, number>;
+    evidence: string;
+  }>;
 };
 
 export type OfficialSeries = {

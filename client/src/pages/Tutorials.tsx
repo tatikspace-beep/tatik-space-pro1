@@ -3,6 +3,7 @@ import { Link } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { ChevronDown } from 'lucide-react';
+import { featureContentCopy } from '@/lib/featureContentCopy';
 
 type Guide = {
   id: string;
@@ -514,7 +515,27 @@ export const tutorialsCopy: Record<string, TutorialsCopy> = {
 export default function Tutorials() {
   const { language } = useLanguage();
   const copy = tutorialsCopy[language] ?? tutorialsCopy.en;
+  const featureCopy = featureContentCopy[language] ?? featureContentCopy.en;
   const [expandedGuide, setExpandedGuide] = useState<string | null>(null);
+  const additionalGuides: Guide[] = [
+    {
+      id: 'analytics',
+      title: featureCopy.tutorial.analyticsTitle,
+      description: featureCopy.tutorial.analyticsDescription,
+      action: featureCopy.tutorial.analyticsAction,
+      href: '/analysis/portals',
+      steps: featureCopy.tutorial.analyticsSteps.map(([title, content]) => ({ title, content })),
+    },
+    {
+      id: 'sponsorship',
+      title: featureCopy.tutorial.sponsorTitle,
+      description: featureCopy.tutorial.sponsorDescription,
+      action: featureCopy.tutorial.sponsorAction,
+      href: '/sponsor',
+      steps: featureCopy.tutorial.sponsorSteps.map(([title, content]) => ({ title, content })),
+    },
+  ];
+  const guides = [...copy.guides, ...additionalGuides];
 
   return (
     <div className="min-h-screen bg-background">
@@ -537,7 +558,7 @@ export default function Tutorials() {
           </div>
 
           <div className="space-y-4">
-            {copy.guides.map((guide) => {
+            {guides.map((guide) => {
               const isExpanded = expandedGuide === guide.id;
               return (
                 <section key={guide.id} className="border border-border rounded-lg overflow-hidden">

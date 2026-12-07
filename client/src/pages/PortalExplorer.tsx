@@ -1,4 +1,4 @@
-import { Compass, Database, Satellite, Search } from "lucide-react";
+import { Box, Compass, Database, Satellite, Search } from "lucide-react";
 import { Link } from "wouter";
 import { Seo } from "@/components/Seo";
 import { DataInsightSources } from "@/components/DataInsightSources";
@@ -205,6 +205,18 @@ export default function PortalExplorer() {
       <section className="container max-w-6xl space-y-8 px-4 py-10">
         <OfficialDataAnalysis />
         <DataInsightSources language={language} />
+        <div className="flex flex-col items-start justify-between gap-4 rounded-lg border bg-card p-5 sm:flex-row sm:items-center">
+          <div className="flex gap-3">
+            <Box className="mt-1 h-5 w-5 text-primary" />
+            <div>
+              <p className="font-medium">{language === "it" ? "Esplora dati aggregati sulla violenza domestica in 3D" : "Explore aggregated domestic violence data in 3D"}</p>
+              <p className="text-sm text-muted-foreground">{language === "it" ? "Analizza minori, denunce, archiviazioni, traumi e mortalità senza usare identità individuali." : "Explore children, reports, case closures, trauma and mortality without using individual identities."}</p>
+            </div>
+          </div>
+          <Link className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90" href="/analysis/data-reality">
+            <Box className="h-4 w-4" />{language === "it" ? "Apri Realtà dati" : "Open Data Reality"}
+          </Link>
+        </div>
         <div className="flex flex-col items-start justify-between gap-4 rounded-lg border bg-card p-5 sm:flex-row sm:items-center">
           <div className="flex gap-3">
             <Satellite className="mt-1 h-5 w-5 text-primary" />

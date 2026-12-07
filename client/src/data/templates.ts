@@ -9,7 +9,10 @@ export interface Template {
     uses: number;
     isPremium: boolean;
     code: string;
+    previewVariant?: number;
 }
+
+export type TemplateMetadata = Omit<Template, "code">;
 
 export const FREE_TEMPLATES: Template[] = [
     {
@@ -1538,7 +1541,7 @@ export const PREMIUM_TEMPLATES: Template[] = [
     {
         id: 'ecommerce-luxury',
         name: 'E-commerce Luxury Store',
-        description: 'Negozio online luxury: product grid con immagini premium, filtri avanzati, wishlist interattiva, colori disponibili, rating, stock indicator, checkout elegante.',
+        description: 'Negozio online luxury: product grid con immagini curate, filtri avanzati, wishlist interattiva, colori disponibili, rating, stock indicator, checkout elegante.',
         category: 'ecommerce',
         tech: ['HTML', 'CSS', 'JavaScript'],
         price: 20,

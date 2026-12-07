@@ -2,10 +2,12 @@ import { Link } from 'wouter';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { siteSurfaceCopy } from '@/lib/siteSurfaceCopy';
 import { AdBanner } from './AdBanner';
+import { featureContentCopy } from '@/lib/featureContentCopy';
 
 export function AppFooter({ variant = 'light' }: { variant?: 'light' | 'dark' }) {
   const { language, t } = useLanguage();
   const copy = siteSurfaceCopy[language];
+  const sponsorLabel = (featureContentCopy[language] ?? featureContentCopy.en).sponsorLink;
   const isDark = variant === 'dark';
 
   return (
@@ -33,6 +35,9 @@ export function AppFooter({ variant = 'light' }: { variant?: 'light' | 'dark' })
             </Link>
             <Link href="/schools" className={`hover:${isDark ? 'text-blue-400' : 'text-foreground'} ${isDark ? 'text-slate-400' : 'text-muted-foreground'}`}>
               {copy.footer.schools}
+            </Link>
+            <Link href="/sponsor" className={`hover:${isDark ? 'text-blue-400' : 'text-foreground'} ${isDark ? 'text-slate-400' : 'text-muted-foreground'}`}>
+              {sponsorLabel}
             </Link>
           </nav>
 
