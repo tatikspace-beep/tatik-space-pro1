@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { useLanguage } from "@/contexts/LanguageContext";
+import ChessGame from "./ChessGame";
 
 type AgeKey = "kids" | "youth" | "adult";
 
@@ -37,8 +38,6 @@ const content = {
   it: {
     title: "Pausa mentale",
     intro: "Fai una pausa con 12 sfide originali di logica, matrici visive, sequenze alfabetiche e ragionamento, ispirate al formato dei quiz classici associati a H. J. Eysenck.",
-    learningPath: "Vuoi imparare creando? Scopri 128 esercizi guidati di programmazione e analisi dei dati, con sessioni da 10 minuti.",
-    learningPathLink: "Esplora il percorso per giovani professionisti",
     label: "Allenamento cognitivo",
     ageLabel: "Fascia d'età",
     ages: [
@@ -51,6 +50,7 @@ const content = {
     advancedDescription: "Enigmi a più passaggi, codici e deduzioni, in un gioco separato con spiegazioni.",
     advancedLink: "Scopri Enigma: sfida avanzata",
     visualLabel: "Completa la matrice visiva",
+    chessTitle: "Scacchi contro IA",
     question: "Domanda",
     of: "di",
     choose: "Scegli una risposta",
@@ -66,8 +66,6 @@ const content = {
   en: {
     title: "Mind break",
     intro: "Take a mindful break with 12 original challenges in logic, visual matrices, alphabet sequences and reasoning, inspired by classic quizzes associated with H. J. Eysenck.",
-    learningPath: "Want to learn by creating? Explore 128 guided coding and data analysis activities, starting with 10-minute sessions.",
-    learningPathLink: "Explore the young professionals path",
     label: "Cognitive workout",
     ageLabel: "Age range",
     ages: [
@@ -80,6 +78,7 @@ const content = {
     advancedDescription: "Multi-step enigmas, codes, and deduction in a separate game with explanations.",
     advancedLink: "Explore Enigma: advanced challenge",
     visualLabel: "Complete the visual matrix",
+    chessTitle: "Chess vs AI",
     question: "Question",
     of: "of",
     choose: "Choose an answer",
@@ -302,28 +301,23 @@ export default function LogicGames() {
   const currentQuestion = activeQuestions[questionIndex];
 
   return (
-    <main className="min-h-screen bg-background">
+    <main className="relative min-h-screen overflow-hidden bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.12),_transparent_28%),radial-gradient(circle_at_bottom_right,_rgba(20,184,166,0.12),_transparent_32%)] bg-background">
       <Seo title={`${text.title} | Tatik.space`} description={text.intro} path="/pausa-mentale" language={locale} />
-      <section className="border-b bg-gradient-to-b from-primary/10 to-background">
+      <section className="border-b border-white/10 bg-gradient-to-b from-primary/15 via-background/80 to-background/40 backdrop-blur-xl">
         <div className="container max-w-5xl px-4 py-12 md:py-16">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border bg-background/70 px-3 py-1 text-sm text-muted-foreground">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-background/70 px-3 py-1 text-sm text-muted-foreground shadow-sm backdrop-blur-xl">
             <BrainCircuit className="h-4 w-4 text-primary" /> {text.label}
           </div>
           <h1 className="max-w-3xl text-3xl font-bold tracking-tight md:text-5xl">{text.title}</h1>
           <p className="mt-5 max-w-3xl text-lg text-muted-foreground">{text.intro}</p>
-          <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-            <Button asChild>
-              <Link href="/pausa-mentale/percorso">{text.learningPathLink}</Link>
-            </Button>
-            <p className="max-w-xl text-sm text-muted-foreground">{text.learningPath}</p>
-          </div>
+          <ChessGame inline />
         </div>
       </section>
 
       <section className="container max-w-5xl px-4 py-8 md:py-12">
         {!started ? (
-          <div className="mx-auto grid max-w-4xl gap-5 md:grid-cols-2">
-            <Card>
+          <div className="mx-auto grid max-w-5xl gap-5 md:grid-cols-2">
+            <Card className="border-white/20 bg-background/70 shadow-2xl backdrop-blur-xl dark:border-white/10">
               <CardHeader>
                 <CardTitle>{text.ageLabel}</CardTitle>
                 <CardDescription>{text.disclaimer}</CardDescription>
@@ -341,7 +335,7 @@ export default function LogicGames() {
                 </Button>
               </CardContent>
             </Card>
-            <Card className="flex flex-col">
+            <Card className="flex flex-col border-white/20 bg-gradient-to-br from-background/75 to-primary/10 shadow-2xl backdrop-blur-xl dark:border-white/10">
               <CardHeader>
                 <CardTitle>{text.advancedTitle}</CardTitle>
                 <CardDescription>{text.advancedDescription}</CardDescription>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { RouteComponentProps } from "wouter";
 import {
   Chess,
   type Color,
@@ -172,7 +173,9 @@ function getStatus(
   return game.turn() === "w" ? text.yourTurn : text.aiTurn;
 }
 
-export default function ChessGame() {
+type ChessGameProps = Partial<RouteComponentProps> & { inline?: boolean };
+
+export default function ChessGame({ inline = false }: ChessGameProps) {
   const { language } = useLanguage();
   const locale = language === "it" ? "it" : "en";
   const text = copy[locale];
@@ -356,33 +359,48 @@ export default function ChessGame() {
   const status = getStatus(game, thinking, engineError, text);
   const board = game.board();
   const moveHistoryLength = game.history().length;
+  const PageWrapper = inline ? "div" : "main";
 
   return (
-    <main className="min-h-screen bg-background">
-      <Seo
-        title={`${text.title} | Tatik.space`}
-        description={text.intro}
-        path="/scacchi"
-        language={locale}
-      />
-      <section className="border-b bg-gradient-to-b from-primary/10 to-background">
-        <div className="container max-w-6xl px-4 py-12 md:py-16">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border bg-background/70 px-3 py-1 text-sm text-muted-foreground">
-            <BrainCircuit className="h-4 w-4 text-primary" /> {text.label}
-          </div>
-          <h1 className="max-w-3xl text-3xl font-bold tracking-tight md:text-5xl">
-            {text.title}
-          </h1>
-          <p className="mt-5 max-w-3xl text-lg text-muted-foreground">
-            {text.intro}
-          </p>
-        </div>
-      </section>
+    <PageWrapper className={inline ? "w-full" : "relative min-h-screen overflow-hidden bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.12),_transparent_28%),radial-gradient(circle_at_bottom_right,_rgba(20,184,166,0.12),_transparent_32%)] bg-background"}>
+      {!inline && (
+        <>
+          <Seo
+            title={`${text.title} | Tatik.space`}
+            description={text.intro}
+            path="/scacchi"
+            language={locale}
+          />
+          <section className="border-b border-white/10 bg-gradient-to-b from-primary/15 via-background/80 to-background/40 backdrop-blur-xl">
+            <div className="container max-w-6xl px-4 py-12 md:py-16">
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border bg-background/70 px-3 py-1 text-sm text-muted-foreground">
+                <BrainCircuit className="h-4 w-4 text-primary" /> {text.label}
+              </div>
+              <h1 className="max-w-3xl text-3xl font-bold tracking-tight md:text-5xl">
+                {text.title}
+              </h1>
+              <p className="mt-5 max-w-3xl text-lg text-muted-foreground">
+                {text.intro}
+              </p>
+            </div>
+          </section>
+        </>
+      )}
 
-      <section className="container max-w-6xl px-4 py-8 md:py-12">
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)]">
-          <Card className="mx-auto w-full max-w-[620px]">
+      <section className={inline ? "container max-w-6xl px-4 py-5" : "container max-w-6xl px-4 py-8 md:py-12"}>
+        <div className={inline
+          ? "grid items-start gap-5 rounded-3xl border border-white/20 bg-gradient-to-br from-background/90 via-background/75 to-primary/10 p-4 shadow-2xl backdrop-blur-2xl md:grid-cols-[minmax(240px,0.78fr)_minmax(0,1.22fr)] md:p-6"
+          : "grid items-start gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)]"}>
+          <Card className={inline
+            ? "order-1 mx-auto w-full max-w-[620px] border-white/15 bg-background/35 shadow-xl backdrop-blur-xl md:order-2"
+            : "mx-auto w-full max-w-[620px] border-white/20 bg-background/70 shadow-2xl backdrop-blur-xl dark:border-white/10"}>
             <CardHeader>
+              {inline && (
+                <div className="mb-3 md:hidden">
+                  <CardTitle className="text-2xl">{text.title}</CardTitle>
+                  <CardDescription className="mt-2">{text.intro}</CardDescription>
+                </div>
+              )}
               <CardTitle>{text.board}</CardTitle>
               <CardDescription className="flex flex-wrap gap-x-4 gap-y-1">
                 <span>{text.player}</span>
@@ -393,7 +411,9 @@ export default function ChessGame() {
               <div
                 role="grid"
                 aria-label={text.board}
-                className="mx-auto grid aspect-square w-full max-w-[560px] grid-cols-8 overflow-hidden rounded-md border-4 border-foreground/80 shadow-lg"
+                className={`mx-auto grid aspect-square w-full ${
+                  inline ? "max-w-[440px]" : "max-w-[560px]"
+                } grid-cols-8 grid-rows-[repeat(8,minmax(0,1fr))] overflow-hidden rounded-2xl border border-white/30 bg-slate-950/80 p-1 shadow-[0_24px_60px_rgba(15,23,42,0.36)] backdrop-blur-xl`}
               >
                 {board.flatMap((rank, row) =>
                   rank.map((piece, file) => {
@@ -420,21 +440,23 @@ export default function ChessGame() {
                           thinking || isGameOver || Boolean(promotionRequest)
                         }
                         onClick={() => handleSquareClick(square)}
-                        className={`relative flex aspect-square min-w-0 items-center justify-center ${
-                          lightSquare ? "bg-[#f0d9b5]" : "bg-[#b58863]"
-                        } ${selected ? "z-10 ring-4 ring-inset ring-yellow-400" : ""} ${
+                        className={`relative flex h-full w-full min-h-0 min-w-0 items-center justify-center overflow-hidden border-0 p-0 ${
+                          lightSquare
+                            ? "bg-gradient-to-br from-sky-100 via-cyan-100 to-slate-100"
+                            : "bg-gradient-to-br from-indigo-700 via-slate-700 to-cyan-900"
+                        } ${selected ? "z-10 ring-4 ring-inset ring-cyan-300 shadow-[inset_0_0_18px_rgba(34,211,238,0.55)]" : ""} ${
                           isLastMove && !selected
-                            ? "ring-4 ring-inset ring-yellow-300/70"
+                            ? "ring-4 ring-inset ring-cyan-200/80"
                             : ""
                         } disabled:cursor-default`}
                       >
                         {piece ? (
                           <span
                             aria-hidden="true"
-                            className={`select-none font-serif text-[clamp(1.7rem,8vw,3.8rem)] leading-none ${
+                            className={`select-none font-serif text-[clamp(1.3rem,4vw,2.7rem)] leading-none ${
                               piece.color === "w"
-                                ? "text-white [text-shadow:0_1px_2px_#222,1px_2px_2px_#222]"
-                                : "text-slate-950 [text-shadow:0_1px_1px_#fff]"
+                                ? "text-white [text-shadow:0_1px_2px_rgba(15,23,42,0.95),0_0_10px_rgba(255,255,255,0.72)]"
+                                : "text-slate-950 [text-shadow:0_1px_2px_rgba(255,255,255,0.95),0_0_8px_rgba(255,255,255,0.75)]"
                             }`}
                           >
                             {pieceGlyphs[piece.color][piece.type]}
@@ -454,7 +476,7 @@ export default function ChessGame() {
                           <span
                             aria-hidden="true"
                             className={`absolute left-1 top-0.5 text-[10px] font-semibold ${
-                              lightSquare ? "text-[#b58863]" : "text-[#f0d9b5]"
+                              lightSquare ? "text-slate-600/90" : "text-sky-100/90"
                             }`}
                           >
                             {8 - row}
@@ -464,7 +486,7 @@ export default function ChessGame() {
                           <span
                             aria-hidden="true"
                             className={`absolute bottom-0 right-1 text-[10px] font-semibold ${
-                              lightSquare ? "text-[#b58863]" : "text-[#f0d9b5]"
+                              lightSquare ? "text-slate-600/90" : "text-sky-100/90"
                             }`}
                           >
                             {String.fromCharCode(97 + file)}
@@ -515,8 +537,16 @@ export default function ChessGame() {
             </CardContent>
           </Card>
 
-          <div className="space-y-5">
-            <Card>
+          <div className={inline ? "order-2 space-y-5 md:order-1" : "space-y-5"}>
+            {inline && (
+              <div className="hidden px-2 py-1 md:block">
+                <h2 className="text-2xl font-bold tracking-tight">{text.title}</h2>
+                <p className="mt-2 text-sm text-muted-foreground">{text.intro}</p>
+              </div>
+            )}
+            <Card className={inline
+              ? "border-white/15 bg-background/35 shadow-xl backdrop-blur-xl"
+              : "border-white/20 bg-background/70 shadow-xl backdrop-blur-xl dark:border-white/10"}>
               <CardHeader>
                 <CardTitle>{text.difficulty}</CardTitle>
                 <CardDescription>{text.engineNote}</CardDescription>
@@ -553,7 +583,9 @@ export default function ChessGame() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className={inline
+              ? "border-white/15 bg-background/35 shadow-xl backdrop-blur-xl"
+              : "border-white/20 bg-background/70 shadow-xl backdrop-blur-xl dark:border-white/10"}>
               <CardHeader>
                 <CardTitle>{text.moves}</CardTitle>
               </CardHeader>
@@ -583,6 +615,6 @@ export default function ChessGame() {
           </div>
         </div>
       </section>
-    </main>
+    </PageWrapper>
   );
 }
