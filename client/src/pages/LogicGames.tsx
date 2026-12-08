@@ -309,44 +309,46 @@ export default function LogicGames() {
             <BrainCircuit className="h-4 w-4 text-primary" /> {text.label}
           </div>
           <h1 className="max-w-3xl text-3xl font-bold tracking-tight md:text-5xl">{text.title}</h1>
-          <p className="mt-5 max-w-3xl text-lg text-muted-foreground">{text.intro}</p>
           <ChessGame inline />
         </div>
       </section>
 
       <section className="container max-w-5xl px-4 py-8 md:py-12">
         {!started ? (
-          <div className="mx-auto grid max-w-5xl gap-5 md:grid-cols-2">
-            <Card className="border-white/20 bg-background/70 shadow-2xl backdrop-blur-xl dark:border-white/10">
-              <CardHeader>
-                <CardTitle>{text.ageLabel}</CardTitle>
-                <CardDescription>{text.disclaimer}</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-5">
-                <select value={ageKey} onChange={event => setAgeKey(event.target.value as AgeKey)} className="h-11 w-full rounded-md border border-input bg-background px-3">
-                  {text.ages.map(age => (
-                    <option key={age.value} value={age.value}>
-                      {age.label}
-                    </option>
-                  ))}
-                </select>
-                <Button type="button" className="w-full" onClick={begin}>
-                  <Sparkles className="mr-2 h-4 w-4" /> {text.start}
-                </Button>
-              </CardContent>
-            </Card>
-            <Card className="flex flex-col border-white/20 bg-gradient-to-br from-background/75 to-primary/10 shadow-2xl backdrop-blur-xl dark:border-white/10">
-              <CardHeader>
-                <CardTitle>{text.advancedTitle}</CardTitle>
-                <CardDescription>{text.advancedDescription}</CardDescription>
-              </CardHeader>
-              <CardContent className="mt-auto">
-                <Button asChild variant="outline" className="w-full">
-                  <Link href="/sfida-logica-avanzata">{text.advancedLink}</Link>
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
+          <>
+            <p className="mb-5 text-lg text-muted-foreground">{text.intro}</p>
+            <div className="mx-auto grid max-w-5xl gap-5 md:grid-cols-2">
+              <Card className="border-white/20 bg-background/70 shadow-2xl backdrop-blur-xl dark:border-white/10">
+                <CardHeader>
+                  <CardTitle>{text.ageLabel}</CardTitle>
+                  <CardDescription>{text.disclaimer}</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-5">
+                  <select value={ageKey} onChange={event => setAgeKey(event.target.value as AgeKey)} className="h-11 w-full rounded-md border border-input bg-background px-3">
+                    {text.ages.map(age => (
+                      <option key={age.value} value={age.value}>
+                        {age.label}
+                      </option>
+                    ))}
+                  </select>
+                  <Button type="button" className="w-full" onClick={begin}>
+                    <Sparkles className="mr-2 h-4 w-4" /> {text.start}
+                  </Button>
+                </CardContent>
+              </Card>
+              <Card className="flex flex-col border-white/20 bg-gradient-to-br from-background/75 to-primary/10 shadow-2xl backdrop-blur-xl dark:border-white/10">
+                <CardHeader>
+                  <CardTitle>{text.advancedTitle}</CardTitle>
+                  <CardDescription>{text.advancedDescription}</CardDescription>
+                </CardHeader>
+                <CardContent className="mt-auto">
+                  <Button asChild variant="outline" className="w-full">
+                    <Link href="/sfida-logica-avanzata">{text.advancedLink}</Link>
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+          </>
         ) : finished ? (
           <Card className="mx-auto max-w-2xl overflow-hidden">
             <div className="bg-primary px-6 py-8 text-center text-primary-foreground">

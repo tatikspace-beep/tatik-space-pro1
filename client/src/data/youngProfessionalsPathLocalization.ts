@@ -26,7 +26,6 @@ export const LEARNING_PATH_LANGUAGES = [
 export type LearningPathLanguage = (typeof LEARNING_PATH_LANGUAGES)[number];
 
 type PathPageCopy = {
-  back: string;
   eyebrow: string;
   title: string;
   intro: string;
@@ -57,8 +56,7 @@ type PathPageCopy = {
 
 const PATH_PAGE_COPY: Record<LearningPathLanguage, PathPageCopy> = {
   en: {
-    back: "Back to Mind break",
-    eyebrow: "Mind break · learning path",
+    eyebrow: "Resources · learning path",
     title: "Young minds, big ideas",
     intro: "128 hands-on coding and data activities, paced to fit your week.",
     timer: "Session timer",
@@ -89,8 +87,7 @@ const PATH_PAGE_COPY: Record<LearningPathLanguage, PathPageCopy> = {
     localSaveFailed: "The browser did not allow local storage.",
   },
   it: {
-    back: "Torna alla Pausa mentale",
-    eyebrow: "Pausa mentale · percorso di crescita",
+    eyebrow: "Risorse · percorso di apprendimento",
     title: "Piccoli professionisti, grandi idee",
     intro:
       "128 attività concrete di programmazione e analisi dei dati, con un ritmo che si adatta alla tua settimana.",
@@ -124,8 +121,7 @@ const PATH_PAGE_COPY: Record<LearningPathLanguage, PathPageCopy> = {
     localSaveFailed: "Il browser non ha consentito il salvataggio locale.",
   },
   es: {
-    back: "Volver a Pausa mental",
-    eyebrow: "Pausa mental · itinerario de aprendizaje",
+    eyebrow: "Recursos · itinerario de aprendizaje",
     title: "Jóvenes mentes, grandes ideas",
     intro:
       "128 actividades prácticas de programación y análisis de datos, adaptadas a tu semana.",
@@ -159,8 +155,7 @@ const PATH_PAGE_COPY: Record<LearningPathLanguage, PathPageCopy> = {
     localSaveFailed: "El navegador no permitió guardar los datos localmente.",
   },
   fr: {
-    back: "Retour à la pause mentale",
-    eyebrow: "Pause mentale · parcours d'apprentissage",
+    eyebrow: "Ressources · parcours d'apprentissage",
     title: "Jeunes esprits, grandes idées",
     intro:
       "128 activités pratiques de programmation et d'analyse de données, adaptées à votre semaine.",
@@ -194,8 +189,7 @@ const PATH_PAGE_COPY: Record<LearningPathLanguage, PathPageCopy> = {
     localSaveFailed: "Le navigateur n'a pas autorisé l'enregistrement local.",
   },
   de: {
-    back: "Zurück zur mentalen Pause",
-    eyebrow: "Mentale Pause · Lernpfad",
+    eyebrow: "Ressourcen · Lernpfad",
     title: "Junge Köpfe, große Ideen",
     intro:
       "128 praktische Programmier- und Datenanalyseaktivitäten, passend zu deiner Woche.",
@@ -229,8 +223,7 @@ const PATH_PAGE_COPY: Record<LearningPathLanguage, PathPageCopy> = {
     localSaveFailed: "Der Browser hat die lokale Speicherung nicht zugelassen.",
   },
   pt: {
-    back: "Voltar à pausa mental",
-    eyebrow: "Pausa mental · percurso de aprendizagem",
+    eyebrow: "Recursos · percurso de aprendizagem",
     title: "Mentes jovens, grandes ideias",
     intro:
       "128 atividades práticas de programação e análise de dados, ao ritmo da tua semana.",
@@ -264,8 +257,7 @@ const PATH_PAGE_COPY: Record<LearningPathLanguage, PathPageCopy> = {
     localSaveFailed: "O navegador não permitiu o armazenamento local.",
   },
   ru: {
-    back: "Назад к перерыву",
-    eyebrow: "Перерыв · учебный маршрут",
+    eyebrow: "Ресурсы · учебный маршрут",
     title: "Юные умы — большие идеи",
     intro:
       "128 практических занятий по программированию и анализу данных в удобном недельном ритме.",
@@ -299,8 +291,7 @@ const PATH_PAGE_COPY: Record<LearningPathLanguage, PathPageCopy> = {
     localSaveFailed: "Браузер не разрешил локальное сохранение.",
   },
   zh: {
-    back: "返回心理休息",
-    eyebrow: "心理休息 · 学习路径",
+    eyebrow: "资源 · 学习路径",
     title: "年轻的头脑，精彩的创意",
     intro: "128 项编程与数据分析实践活动，可按每周时间灵活安排。",
     timer: "学习计时器",
@@ -329,8 +320,7 @@ const PATH_PAGE_COPY: Record<LearningPathLanguage, PathPageCopy> = {
     localSaveFailed: "浏览器不允许本地保存。",
   },
   ja: {
-    back: "マインドブレイクに戻る",
-    eyebrow: "マインドブレイク · 学習パス",
+    eyebrow: "リソース · 学習パス",
     title: "若い心に、大きなアイデアを",
     intro:
       "週の予定に合わせて取り組める、プログラミングとデータ分析の実践課題128件。",
@@ -363,8 +353,7 @@ const PATH_PAGE_COPY: Record<LearningPathLanguage, PathPageCopy> = {
     localSaveFailed: "ブラウザーがローカル保存を許可しませんでした。",
   },
   ko: {
-    back: "마음 휴식으로 돌아가기",
-    eyebrow: "마음 휴식 · 학습 경로",
+    eyebrow: "리소스 · 학습 경로",
     title: "젊은 생각, 큰 아이디어",
     intro:
       "주간 일정에 맞춰 진행할 수 있는 코딩 및 데이터 분석 실습 128개입니다.",
@@ -396,8 +385,7 @@ const PATH_PAGE_COPY: Record<LearningPathLanguage, PathPageCopy> = {
     localSaveFailed: "브라우저가 로컬 저장을 허용하지 않았습니다.",
   },
   ar: {
-    back: "العودة إلى الاستراحة الذهنية",
-    eyebrow: "استراحة ذهنية · مسار تعلّم",
+    eyebrow: "الموارد · مسار تعلّم",
     title: "عقول شابة وأفكار كبيرة",
     intro: "128 نشاطًا عمليًا في البرمجة وتحليل البيانات، بجدول يناسب أسبوعك.",
     timer: "مؤقت الجلسة",
@@ -428,8 +416,7 @@ const PATH_PAGE_COPY: Record<LearningPathLanguage, PathPageCopy> = {
     localSaveFailed: "لم يسمح المتصفح بالحفظ المحلي.",
   },
   hi: {
-    back: "माइंड ब्रेक पर लौटें",
-    eyebrow: "माइंड ब्रेक · सीखने का रास्ता",
+    eyebrow: "संसाधन · सीखने का रास्ता",
     title: "युवा सोच, बड़े विचार",
     intro:
       "सप्ताह के अनुसार तय की गई कोडिंग और डेटा विश्लेषण की 128 व्यावहारिक गतिविधियाँ।",
@@ -462,8 +449,7 @@ const PATH_PAGE_COPY: Record<LearningPathLanguage, PathPageCopy> = {
     localSaveFailed: "ब्राउज़र ने स्थानीय संग्रहण की अनुमति नहीं दी।",
   },
   pl: {
-    back: "Wróć do przerwy",
-    eyebrow: "Przerwa · ścieżka nauki",
+    eyebrow: "Zasoby · ścieżka nauki",
     title: "Młode umysły, wielkie pomysły",
     intro:
       "128 praktycznych zadań z programowania i analizy danych, dopasowanych do Twojego tygodnia.",
@@ -497,8 +483,7 @@ const PATH_PAGE_COPY: Record<LearningPathLanguage, PathPageCopy> = {
     localSaveFailed: "Przeglądarka nie zezwoliła na zapis lokalny.",
   },
   nl: {
-    back: "Terug naar de mentale pauze",
-    eyebrow: "Mentale pauze · leerroute",
+    eyebrow: "Hulpmiddelen · leerroute",
     title: "Jonge geesten, grote ideeën",
     intro:
       "128 praktische programmeer- en data-analyseactiviteiten, passend bij je week.",
@@ -532,8 +517,7 @@ const PATH_PAGE_COPY: Record<LearningPathLanguage, PathPageCopy> = {
     localSaveFailed: "De browser stond lokale opslag niet toe.",
   },
   tr: {
-    back: "Zihinsel molaya dön",
-    eyebrow: "Zihinsel mola · öğrenme yolu",
+    eyebrow: "Kaynaklar · öğrenme yolu",
     title: "Genç zihinler, büyük fikirler",
     intro:
       "Haftana uyacak şekilde planlanmış 128 uygulamalı kodlama ve veri analizi etkinliği.",
@@ -566,8 +550,7 @@ const PATH_PAGE_COPY: Record<LearningPathLanguage, PathPageCopy> = {
     localSaveFailed: "Tarayıcı yerel depolamaya izin vermedi.",
   },
   sv: {
-    back: "Tillbaka till pausen",
-    eyebrow: "Mental paus · lärstig",
+    eyebrow: "Resurser · lärstig",
     title: "Unga sinnen, stora idéer",
     intro:
       "128 praktiska aktiviteter inom programmering och dataanalys, anpassade efter din vecka.",
@@ -601,8 +584,7 @@ const PATH_PAGE_COPY: Record<LearningPathLanguage, PathPageCopy> = {
     localSaveFailed: "Webbläsaren tillät inte lokal lagring.",
   },
   da: {
-    back: "Tilbage til pausen",
-    eyebrow: "Mental pause · læringsforløb",
+    eyebrow: "Ressourcer · læringsforløb",
     title: "Unge sind, store idéer",
     intro:
       "128 praktiske aktiviteter i programmering og dataanalyse, tilpasset din uge.",
@@ -636,8 +618,7 @@ const PATH_PAGE_COPY: Record<LearningPathLanguage, PathPageCopy> = {
     localSaveFailed: "Browseren tillod ikke lokal lagring.",
   },
   no: {
-    back: "Tilbake til pausen",
-    eyebrow: "Mental pause · læringsløp",
+    eyebrow: "Ressurser · læringsløp",
     title: "Unge sinn, store ideer",
     intro:
       "128 praktiske aktiviteter i programmering og dataanalyse, tilpasset uken din.",
@@ -671,8 +652,7 @@ const PATH_PAGE_COPY: Record<LearningPathLanguage, PathPageCopy> = {
     localSaveFailed: "Nettleseren tillot ikke lokal lagring.",
   },
   fi: {
-    back: "Takaisin tauolle",
-    eyebrow: "Mielen tauko · oppimispolku",
+    eyebrow: "Resurssit · oppimispolku",
     title: "Nuoria mieliä, suuria ideoita",
     intro:
       "128 käytännön ohjelmointi- ja data-analyysitehtävää, jotka sopivat viikkoosi.",
@@ -705,8 +685,7 @@ const PATH_PAGE_COPY: Record<LearningPathLanguage, PathPageCopy> = {
     localSaveFailed: "Selain ei sallinut paikallista tallennusta.",
   },
   uk: {
-    back: "Назад до перерви",
-    eyebrow: "Перерва · навчальний маршрут",
+    eyebrow: "Ресурси · навчальний маршрут",
     title: "Молоді розуми — великі ідеї",
     intro:
       "128 практичних занять із програмування та аналізу даних у зручному для тебе темпі.",
@@ -740,8 +719,7 @@ const PATH_PAGE_COPY: Record<LearningPathLanguage, PathPageCopy> = {
     localSaveFailed: "Браузер не дозволив локальне збереження.",
   },
   cs: {
-    back: "Zpět k mentální pauze",
-    eyebrow: "Mentální pauza · vzdělávací cesta",
+    eyebrow: "Zdroje · vzdělávací cesta",
     title: "Mladé mysli, velké nápady",
     intro:
       "128 praktických aktivit z programování a analýzy dat, které se přizpůsobí tvému týdnu.",

@@ -199,7 +199,7 @@ export const PUBLIC_SEO: Record<string, Omit<SeoProps, "path">> = {
     title: "Pausa mentale | Tatik.space",
     description: "Fai una pausa con sfide di logica, sequenze, deduzione e ragionamento per bambini, ragazzi e adulti.",
   },
-  "/pausa-mentale/percorso": {
+  "/risorse/percorso-giovani": {
     title: "Percorso Coding e Data Analysis per ragazzi | Tatik.space",
     description: "128 attività pratiche per età 5–17 anni, con sessioni personalizzabili, timer e progressi salvabili.",
   },

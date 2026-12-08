@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  ArrowLeft,
   BookOpenCheck,
   Check,
   Clock3,
@@ -10,7 +9,6 @@ import {
   Save,
   Sparkles,
 } from "lucide-react";
-import { Link } from "wouter";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import {
@@ -417,17 +415,11 @@ export default function YoungProfessionalsPath() {
       <Seo
         title="Percorso Coding e Data Analysis per ragazzi | Tatik.space"
         description="Un percorso pratico di 128 esercizi per età 5–17 anni, con sessioni da 10 minuti, timer e progressi salvabili."
-        path="/pausa-mentale/percorso"
+        path="/risorse/percorso-giovani"
         language={language}
       />
       <section className="border-b bg-gradient-to-br from-primary/10 via-background to-emerald-500/10">
         <div className="container max-w-6xl px-4 py-8 md:py-12">
-          <Link
-            href="/pausa-mentale"
-            className="mb-7 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-          >
-            <ArrowLeft className="h-4 w-4" /> {pageCopy.back}
-          </Link>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-3xl">
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border bg-background/70 px-3 py-1 text-sm text-muted-foreground">

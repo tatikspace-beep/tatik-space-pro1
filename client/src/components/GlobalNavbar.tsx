@@ -261,7 +261,7 @@ export function GlobalNavbar() {
               className={`absolute left-0 top-full z-50 w-56 pt-1 transition-all duration-200 ${openNavDropdown === 'resources' ? 'visible opacity-100' : 'invisible opacity-0 pointer-events-none'}`}
             >
               <div className="rounded-md border border-border bg-background p-2 shadow-lg">
-                <Link href="/pausa-mentale/percorso" onClick={() => setOpenNavDropdown(null)} className="block px-3 py-2 rounded-md hover:bg-accent text-sm">
+                <Link href="/risorse/percorso-giovani" onClick={() => setOpenNavDropdown(null)} className="block px-3 py-2 rounded-md hover:bg-accent text-sm">
                   {language === "it" ? "Imparare sin da piccoli · giovani cervelli, grandi idee" : "Learn from an early age · young minds, big ideas"}
                 </Link>
                 <Link href="/schools" onClick={() => setOpenNavDropdown(null)} className="block px-3 py-2 rounded-md hover:bg-accent text-sm">
@@ -375,7 +375,7 @@ export function GlobalNavbar() {
             <Link href="/analysis/data-city-3d" className="rounded-md px-3 py-2 hover:bg-accent" onClick={() => setMobileMenuOpen(false)}>{analysisNav.dataReality}</Link>
             <Link href="/pausa-mentale" className="rounded-md px-3 py-2 hover:bg-accent" onClick={() => setMobileMenuOpen(false)}>{language === "it" ? "Pausa mentale" : "Mind break"}</Link>
             <span className="px-3 pt-2 text-xs font-semibold uppercase text-muted-foreground">{t.resources}</span>
-            <Link href="/pausa-mentale/percorso" className="rounded-md px-3 py-2 hover:bg-accent" onClick={() => setMobileMenuOpen(false)}>{language === "it" ? "Imparare sin da piccoli · giovani cervelli, grandi idee" : "Learn from an early age · young minds, big ideas"}</Link>
+            <Link href="/risorse/percorso-giovani" className="rounded-md px-3 py-2 hover:bg-accent" onClick={() => setMobileMenuOpen(false)}>{language === "it" ? "Imparare sin da piccoli · giovani cervelli, grandi idee" : "Learn from an early age · young minds, big ideas"}</Link>
             <Link href="/schools" className="rounded-md px-3 py-2 hover:bg-accent" onClick={() => setMobileMenuOpen(false)}>{language === "it" ? "Programma scuole" : "Schools program"}</Link>
             <Link href="/documentation" className="rounded-md px-3 py-2 hover:bg-accent" onClick={() => setMobileMenuOpen(false)}>{t.documentation}</Link>
             <Link href="/tutorials" className="rounded-md px-3 py-2 hover:bg-accent" onClick={() => setMobileMenuOpen(false)}>{t.tutorials}</Link>

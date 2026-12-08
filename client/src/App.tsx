@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import { Redirect, Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { CookieConsent } from "./components/CookieConsent";
@@ -83,6 +83,7 @@ function Router() {
                       : location === "/pausa-mentale" || location === "/giochi-logica" ? (language === "it" ? "Pausa mentale" : "Mind break")
                         : location === "/sfida-logica-avanzata" ? (language === "it" ? "Enigma: sfida avanzata" : "Enigma: advanced challenge")
                           : location === "/scacchi" ? (language === "it" ? "Scacchi contro IA" : "Chess vs AI")
+                            : location === "/risorse/percorso-giovani" ? (language === "it" ? "Percorso per giovani · Tatik.space" : "Learning path for young people · Tatik.space")
                       : location === "/analysis/data-city-3d" ? "Data City 3D"
                         : location === "/analysis/data-reality/parties" ? (language === "it" ? "Gruppi parlamentari · esempio Data City 3D" : "Parliamentary groups · Data City 3D example")
                           : location === "/analysis/data-reality" ? (language === "it" ? "Violenza domestica · esempio Data City 3D" : "Domestic violence · Data City 3D example")
@@ -114,7 +115,10 @@ function Router() {
       <Route path={"/marketplace"} component={TemplateMarketplace} />
       <Route path={"/schools"} component={SchoolProgram} />
       <Route path={"/pausa-mentale"} component={LogicGames} />
-      <Route path={"/pausa-mentale/percorso"} component={YoungProfessionalsPath} />
+      <Route path={"/risorse/percorso-giovani"} component={YoungProfessionalsPath} />
+      <Route path={"/pausa-mentale/percorso"}>
+        <Redirect to="/risorse/percorso-giovani" />
+      </Route>
       <Route path={"/marketplace/developer"} component={DeveloperMarketplace} />
       <Route path={"/analysis/portals"} component={PortalExplorer} />
       <Route path={"/analysis/remote-sensing"} component={RemoteSensing} />
